@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://lesion-lens.dev/contracts/splits.schema.json",
+  "title": "Dataset Splits",
+  "type": "object",
+  "required": ["seed", "metadata_sha256", "train_ratio", "val_ratio", "test_ratio", "train_image_ids", "val_image_ids", "test_image_ids", "train_class_counts", "val_class_counts", "test_class_counts", "created_at"],
+  "properties": {
+    "seed": { "type": "integer", "minimum": 0 },
+    "metadata_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "train_ratio": { "type": "number", "minimum": 0, "maximum": 1 },
+    "val_ratio": { "type": "number", "minimum": 0, "maximum": 1 },
+    "test_ratio": { "type": "number", "minimum": 0, "maximum": 1 },
+    "train_image_ids": { "type": "array", "items": { "type": "string" } },
+    "val_image_ids": { "type": "array", "items": { "type": "string" } },
+    "test_image_ids": { "type": "array", "items": { "type": "string" } },
+    "train_class_counts": {
+      "type": "object",
+      "properties": {
+        "akiec": { "type": "integer" },
+        "bcc": { "type": "integer" },
+        "bkl": { "type": "integer" },
+        "df": { "type": "integer" },
+        "mel": { "type": "integer" },
+        "nv": { "type": "integer" },
+        "vasc": { "type": "integer" }
+      }
+    },
+    "val_class_counts": {
+      "type": "object",
+      "properties": {
+        "akiec": { "type": "integer" },
+        "bcc": { "type": "integer" },
+        "bkl": { "type": "integer" },
+        "df": { "type": "integer" },
+        "mel": { "type": "integer" },
+        "nv": { "type": "integer" },
+        "vasc": { "type": "integer" }
+      }
+    },
+    "test_class_counts": {
+      "type": "object",
+      "properties": {
+        "akiec": { "type": "integer" },
+        "bcc": { "type": "integer" },
+        "bkl": { "type": "integer" },
+        "df": { "type": "integer" },
+        "mel": { "type": "integer" },
+        "nv": { "type": "integer" },
+        "vasc": { "type": "integer" }
+      }
+    },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}

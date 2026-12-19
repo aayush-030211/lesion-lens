@@ -1,0 +1,67 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://lesion-lens.dev/contracts/predict.schema.json",
+  "title": "Predict Response",
+  "type": "object",
+  "required": ["request_id", "model_version", "top3", "risk", "uncertainty", "explanation", "timing_ms", "disclaimer"],
+  "properties": {
+    "request_id": { "type": "string", "pattern": "^[a-f0-9]{8}$" },
+    "model_version": { "type": "string", "pattern": "^effb0-ham10000-\\d{8}-seed\\d+-[a-f0-9]{7}$" },
+    "top3": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "required": ["code", "name", "confidence"],
+        "properties": {
+          "code": { "type": "string", "enum": ["akiec", "bcc", "bkl", "df", "mel", "nv", "vasc"] },
+          "name": { "type": "string" },
+          "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    },
+    "risk": {
+      "type": "object",
+      "required": ["tier", "label", "review_probability", "rationale"],
+      "properties": {
+        "tier": { "type": "string", "enum": ["benign_appearing", "dermatologist_review", "inconclusive"] },
+        "label": { "type": "string" },
+        "review_probability": { "type": "number", "minimum": 0, "maximum": 1 },
+        "rationale": { "type": "string" }
+      }
+    },
+    "uncertainty": {
+      "type": "object",
+      "required": ["tta_agreement", "entropy_norm", "ood_flag"],
+      "properties": {
+        "tta_agreement": { "type": "number", "minimum": 0, "maximum": 1 },
+        "entropy_norm": { "type": "number", "minimum": 0, "maximum": 1 },
+        "ood_flag": { "type": "boolean" }
+      }
+    },
+    "explanation": {
+      "type": "object",
+      "required": ["method", "target_class", "layer", "heatmap_overlay_png_b64", "width", "height"],
+      "properties": {
+        "method": { "type": "string", "enum": ["gradcam", "gradcam++"] },
+        "target_class": { "type": "string", "enum": ["akiec", "bcc", "bkl", "df", "mel", "nv", "vasc"] },
+        "layer": { "type": "string" },
+        "heatmap_overlay_png_b64": { "type": "string", "format": "base64" },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "timing_ms": {
+      "type": "object",
+      "required": ["preprocess", "inference", "explain", "total"],
+      "properties": {
+        "preprocess": { "type": "number", "minimum": 0 },
+        "inference": { "type": "number", "minimum": 0 },
+        "explain": { "type": "number", "minimum": 0 },
+        "total": { "type": "number", "minimum": 0 }
+      }
+    },
+    "disclaimer": { "type": "string", "const": "Educational and research prototype. Not a medical device or diagnosis." }
+  }
+}

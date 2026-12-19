@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lesion-lens-backend"
+version = "0.1.0"
+description = "Backend for Lesion Lens educational skin lesion classifier"
+readme = "../README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+select = ["E", "F", "I", "W", "C90", "UP", "B", "SIM", "T20", "ARG", "PTH", "ERA", "PD", "PL", "TRY", "NPY", "RSE", "RUF"]
+ignore = ["S101", "PTH118", "PTH123"]
+per-file-ignores = {
+    "backend/tests/*": ["S101", "PTH118", "PTH123"],
+    "scripts/*": ["S101", "PTH118", "PTH123"]
+}
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = true
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+strict_optional = true
+implicit_reexport = true
+allow_untyped_globals = false
+enable_error_code = ["unused-ignore"]
+exclude = [
+    "backend/tests/*",
+    "scripts/*",
+    ".venv/*"
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["backend/tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"

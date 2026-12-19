@@ -1,0 +1,126 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://lesion-lens.dev/contracts/metrics.schema.json",
+  "title": "Evaluation Metrics",
+  "type": "object",
+  "required": ["per_class", "macro_f1", "weighted_f1", "balanced_accuracy", "confusion_matrix", "confusion_matrix_normalized", "melanoma_sensitivity_at_specificity", "calibration", "risk_distribution", "bootstrap_ci", "slice_analysis", "baselines"],
+  "properties": {
+    "per_class": {
+      "type": "object",
+      "properties": {
+        "akiec": { "$ref": "#/$defs/PerClassMetrics" },
+        "bcc": { "$ref": "#/$defs/PerClassMetrics" },
+        "bkl": { "$ref": "#/$defs/PerClassMetrics" },
+        "df": { "$ref": "#/$defs/PerClassMetrics" },
+        "mel": { "$ref": "#/$defs/PerClassMetrics" },
+        "nv": { "$ref": "#/$defs/PerClassMetrics" },
+        "vasc": { "$ref": "#/$defs/PerClassMetrics" }
+      },
+      "required": ["akiec", "bcc", "bkl", "df", "mel", "nv", "vasc"]
+    },
+    "macro_f1": { "type": "number", "minimum": 0, "maximum": 1 },
+    "weighted_f1": { "type": "number", "minimum": 0, "maximum": 1 },
+    "balanced_accuracy": { "type": "number", "minimum": 0, "maximum": 1 },
+    "macro_roc_auc": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+    "confusion_matrix": {
+      "type": "array",
+      "items": { "type": "array", "items": { "type": "integer" } },
+      "minItems": 7,
+      "maxItems": 7
+    },
+    "confusion_matrix_normalized": {
+      "type": "array",
+      "items": { "type": "array", "items": { "type": "number" } },
+      "minItems": 7,
+      "maxItems": 7
+    },
+    "melanoma_sensitivity_at_specificity": {
+      "type": "object",
+      "properties": {
+        "sens_at_90%_spec": { "type": ["number", "null"] },
+        "sens_at_95%_spec": { "type": ["number", "null"] }
+      }
+    },
+    "calibration": {
+      "type": "object",
+      "required": ["ece", "brier_score", "reliability_diagram"],
+      "properties": {
+        "ece": { "type": "number", "minimum": 0 },
+        "brier_score": { "type": "number", "minimum": 0 },
+        "reliability_diagram": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["bin_lower", "bin_upper", "bin_center", "accuracy", "confidence", "count"],
+            "properties": {
+              "bin_lower": { "type": "number" },
+              "bin_upper": { "type": "number" },
+              "bin_center": { "type": "number" },
+              "accuracy": { "type": "number" },
+              "confidence": { "type": "number" },
+              "count": { "type": "integer" }
+            }
+          }
+        }
+      }
+    },
+    "risk_distribution": {
+      "type": "object",
+      "properties": {
+        "benign_appearing": { "type": "integer" },
+        "dermatologist_review": { "type": "integer" },
+        "inconclusive": { "type": "integer" }
+      }
+    },
+    "avg_review_probability": { "type": "number", "minimum": 0, "maximum": 1 },
+    "bootstrap_ci": {
+      "type": "object",
+      "properties": {
+        "macro_f1": { "type": "array", "items": { "type": ["number", "null"] }, "minItems": 2, "maxItems": 2 },
+        "balanced_accuracy": { "type": "array", "items": { "type": ["number", "null"] }, "minItems": 2, "maxItems": 2 }
+      }
+    },
+    "slice_analysis": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["n", "macro_f1", "balanced_acc"],
+        "properties": {
+          "n": { "type": "integer" },
+          "macro_f1": { "type": "number" },
+          "balanced_acc": { "type": "number" }
+        }
+      }
+    },
+    "baselines": {
+      "type": "object",
+      "properties": {
+        "majority_class": {
+          "type": "object",
+          "required": ["class", "accuracy", "balanced_accuracy", "macro_f1"],
+          "properties": {
+            "class": { "type": "string" },
+            "accuracy": { "type": "number" },
+            "balanced_accuracy": { "type": "number" },
+            "macro_f1": { "type": "number" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "PerClassMetrics": {
+      "type": "object",
+      "required": ["support", "precision", "recall", "specificity", "f1", "roc_auc", "pr_auc"],
+      "properties": {
+        "support": { "type": "integer" },
+        "precision": { "type": "number", "minimum": 0, "maximum": 1 },
+        "recall": { "type": "number", "minimum": 0, "maximum": 1 },
+        "specificity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "f1": { "type": "number", "minimum": 0, "maximum": 1 },
+        "roc_auc": { "type": ["number", "null"] },
+        "pr_auc": { "type": ["number", "null"] }
+      }
+    }
+  }
+}

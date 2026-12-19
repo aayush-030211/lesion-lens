@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --color-base: #05070A;
+  --color-glass: rgba(255, 255, 255, 0.04);
+  --color-hairline: rgba(255, 255, 255, 0.08);
+  --color-primary: #67E8F9;
+  --color-benign: #2DD4BF;
+  --color-review: #FBBF24;
+  --color-error: #FB7185;
+  --color-text: #E6EDF3;
+  --color-muted: #8B98A5;
+}
+
+:root {
+  font-family: 'Inter Variable', system-ui, sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer base {
+  * {
+    @apply border-white/10;
+  }
+  body {
+    @apply bg-base text-text min-h-screen;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-glass backdrop-blur-[20px] border border-hairline;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .animate-fade-in {
+    animation: fadeIn 200ms ease-out forwards;
+  }
+  .animate-slide-up {
+    animation: slideUp 300ms ease-out forwards;
+  }
+  .animate-scan-sweep {
+    animation: scanSweep 1200ms ease-in-out forwards;
+  }
+  .reduced-motion *,
+  .reduced-motion *::before,
+  .reduced-motion *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scanSweep {
+  0% { transform: translateX(-100%); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateX(100%); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    @apply reduced-motion;
+  }
+}
+
+/* Focus visible for accessibility */
+:focus-visible {
+  @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-base;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-base;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-white/20;
+}
+
+/* Gauge/meter styling */
+meter {
+  @apply appearance-none w-full h-2 rounded-full bg-white/10;
+}
+meter::-webkit-meter-bar {
+  @apply bg-white/10 rounded-full;
+}
+meter::-webkit-meter-optimum-value {
+  @apply bg-benign rounded-full transition-all duration-700;
+}
+meter::-webkit-meter-suboptimum-value {
+  @apply bg-review rounded-full transition-all duration-700;
+}
+meter::-webkit-meter-even-less-good-value {
+  @apply bg-error rounded-full transition-all duration-700;
+}
+
+/* Slider for heatmap opacity */
+input[type="range"] {
+  @apply appearance-none w-full h-2 bg-white/10 rounded-full cursor-pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  @apply appearance-none w-4 h-4 bg-primary rounded-full border-2 border-base shadow-lg transition-transform duration-150;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  @apply scale-110;
+}
+input[type="range"]::-moz-range-thumb {
+  @apply w-4 h-4 bg-primary rounded-full border-2 border-base shadow-lg;
+}
